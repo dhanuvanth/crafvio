@@ -46,8 +46,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "Crafvio",
     ],
     icons: {
-      icon: "/favicon.svg",
+      icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
       shortcut: "/favicon.svg",
+      apple: "/brand/crafvio-mark.svg",
     },
     alternates: {
       canonical: "/",
@@ -87,7 +88,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var k="crafvio_theme";var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}var r=document.documentElement;r.classList.toggle("dark",t==="dark");r.style.colorScheme=t;r.dataset.theme=t;}catch(e){}})();`,
+            __html: `(function(){try{var k="crafvio_theme_v2";var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark"){t="light";}var r=document.documentElement;r.classList.toggle("dark",t==="dark");r.style.colorScheme=t;r.dataset.theme=t;}catch(e){}})();`,
           }}
         />
       </head>

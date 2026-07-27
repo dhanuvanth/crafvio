@@ -6,7 +6,7 @@ export const heroImages = {
   login: "/images/hero/workspace-login.jpg",
   laptop: "/images/hero/laptop-device.png",
   phone: "/images/hero/phone-device.png",
-  devices: "/images/hero/devices-combined.png",
+  devices: "/images/hero/devices-cutout.png",
 } as const;
 
 export const testimonialAvatars = {

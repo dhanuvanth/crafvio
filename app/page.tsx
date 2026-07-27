@@ -7,7 +7,6 @@ import {
   Clapperboard,
   ImageIcon,
   Images,
-  Menu,
   Mic,
   Scissors,
   Sparkles,
@@ -18,6 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { heroImages, testimonialAvatars, toolImages } from "@/lib/tool-images";
 
@@ -252,7 +252,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#organization`,
       name: "Crafvio",
       url: siteUrl,
-      logo: `${siteUrl}/favicon.svg`,
+      logo: `${siteUrl}/brand/crafvio-mark.svg`,
       description:
         "AI creative toolkit for image, video, and audio processing with clear credit pricing.",
     },
@@ -295,54 +295,44 @@ const jsonLd = {
   ],
 };
 
-function Logo() {
-  return (
-    <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="Crafvio home">
-      <span className="grid size-9 place-items-center rounded-xl bg-slate-950 text-[#dfff63]">
-        <Sparkles className="size-4" aria-hidden="true" />
-      </span>
-      <span>Crafvio</span>
-    </Link>
-  );
-}
-
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f5f4ee] text-slate-950 dark:bg-[#0b1220] dark:text-slate-50">
+    <main className="min-h-screen overflow-hidden bg-[#f5f4ee] text-slate-950 dark:bg-black dark:text-slate-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="relative z-50 mx-auto flex max-w-[90rem] items-center justify-between px-8 py-4 sm:px-14 xl:px-20">
-        <Logo />
+      <header className="relative z-50 mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-4 py-4 sm:px-14 xl:px-20">
+        <BrandLogo />
         <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex" aria-label="Main navigation">
           <a href="#tools" className="hover:text-slate-950 dark:hover:text-white">Tools</a>
           <a href="#categories" className="hover:text-slate-950 dark:hover:text-white">Suites</a>
           <a href="#pricing" className="hover:text-slate-950 dark:hover:text-white">Pricing</a>
           <a href="#faq" className="hover:text-slate-950 dark:hover:text-white">FAQ</a>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link href="/login">Sign in</Link>
           </Button>
           <Button asChild size="sm">
-            <Link href="/tools">Open toolkit <ArrowRight className="size-3.5" /></Link>
+            <Link href="/tools">
+              <span className="sm:hidden">Tools</span>
+              <span className="hidden sm:inline">Open toolkit</span>
+              <ArrowRight className="size-3.5" />
+            </Link>
           </Button>
-          <button className="grid size-9 place-items-center rounded-full sm:hidden dark:text-slate-200" aria-label="Open menu">
-            <Menu className="size-5" />
-          </button>
         </div>
       </header>
 
-      <section className="hero-stage relative overflow-hidden px-8 pb-20 pt-8 sm:px-14 sm:pb-28 sm:pt-14 xl:px-20" aria-labelledby="hero-heading">
+      <section className="hero-stage relative overflow-hidden px-4 pb-14 pt-6 sm:px-14 sm:pb-28 sm:pt-14 xl:px-20" aria-labelledby="hero-heading">
         <div className="hero-bg pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-aurora absolute inset-x-0 top-0 h-[40rem] opacity-80" />
           <div className="hero-mesh absolute inset-0 opacity-70" />
           <div className="ambient-orb absolute -left-16 top-8 h-72 w-72 rounded-full bg-[#dfff63]/40 blur-3xl" />
-          <div className="ambient-orb ambient-orb-delay absolute -right-10 top-24 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl" />
-          <svg className="hero-waves absolute inset-x-0 bottom-0 h-48 w-full sm:h-56" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <div className="ambient-orb ambient-orb-delay absolute -right-10 top-24 hidden h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl sm:block" />
+          <svg className="hero-waves absolute inset-x-0 bottom-0 h-36 w-full sm:h-56" viewBox="0 0 1440 220" preserveAspectRatio="none">
             <path
               className="hero-wave hero-wave-1"
               fill="rgba(223, 255, 99, 0.22)"
@@ -361,12 +351,12 @@ export default function Home() {
           </svg>
         </div>
 
-        <div className="relative z-10 mx-auto grid max-w-[90rem] gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div className="relative z-10 mx-auto grid max-w-[90rem] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12">
           <div>
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
               AI toolkit · Image · Video · Audio
             </p>
-            <h1 id="hero-heading" className="max-w-3xl text-balance text-[3.05rem] font-semibold leading-[0.94] tracking-[-0.065em] sm:text-7xl lg:text-[5.35rem]">
+            <h1 id="hero-heading" className="max-w-3xl text-balance text-[2.55rem] font-semibold leading-[0.96] tracking-[-0.065em] sm:text-7xl lg:text-[5.35rem]">
               Crafvio
               <span className="block text-[0.72em] font-semibold tracking-[-0.05em] text-slate-800 dark:text-slate-100">
                 Every AI creative tool,{" "}
@@ -385,7 +375,7 @@ export default function Home() {
               <Button asChild variant="lime" size="lg">
                 <Link href="/tools">Explore all tools <ArrowRight className="size-4" /></Link>
               </Button>
-              <Button asChild variant="secondary" size="lg">
+              <Button asChild variant="secondary" size="lg" className="hidden sm:inline-flex">
                 <Link href="/tools/background-remover">Try background remover</Link>
               </Button>
             </div>
@@ -399,24 +389,24 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[40rem] lg:max-w-none">
+          <div className="relative mx-auto hidden w-full max-w-[40rem] lg:block lg:max-w-none">
             <Image
               src={heroImages.devices}
               alt="Crafvio on laptop and phone — AI image, video, and audio toolkit workspace"
-              width={1600}
-              height={900}
+              width={1444}
+              height={819}
               priority
               unoptimized
               className="h-auto w-full drop-shadow-xl"
-              sizes="(max-width: 1024px) 92vw, 48vw"
+              sizes="48vw"
             />
           </div>
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-white dark:border-white/10 dark:bg-[#111827]" aria-label="Trusted by teams">
-        <div className="mx-auto grid max-w-[90rem] gap-6 px-8 py-8 sm:px-14 xl:px-20 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-center">
-          <div>
+      <section className="border-y border-slate-200 bg-white dark:border-white/10 dark:bg-black" aria-label="Trusted by teams">
+        <div className="mx-auto grid max-w-[90rem] gap-6 px-4 py-8 sm:px-14 xl:px-20 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-center">
+          <div className="hidden lg:block">
             <p className="section-kicker">Built for creators</p>
             <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
               Designers, sellers, and short-form teams use Crafvio to finish assets faster.
@@ -432,7 +422,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="categories" className="bg-[#f5f4ee] px-8 py-20 sm:px-14 sm:py-28 xl:px-20 dark:bg-[#0b1220]">
+      <section id="categories" className="bg-[#f5f4ee] px-4 py-16 sm:px-14 sm:py-28 xl:px-20 dark:bg-black">
         <div className="mx-auto max-w-[90rem]">
           <div className="max-w-3xl">
             <p className="section-kicker">Three AI suites</p>
@@ -450,9 +440,9 @@ export default function Home() {
               return (
                 <article
                   key={category.id}
-                  className="rounded-[2rem] bg-white p-7 shadow-sm ring-1 ring-black/5 sm:p-8 dark:bg-[#111827] dark:ring-white/10"
+                  className="rounded-[2rem] bg-white p-7 shadow-sm ring-1 ring-black/5 sm:p-8 dark:bg-black dark:ring-white/10"
                 >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-slate-950 text-[#dfff63] dark:bg-white dark:text-slate-950">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-slate-950 text-[#dfff63]">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 text-2xl font-semibold tracking-tight">{category.name}</h3>
@@ -479,7 +469,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="tools" className="bg-slate-950 px-8 py-20 text-white sm:px-14 sm:py-28 xl:px-20">
+      <section id="tools" className="bg-slate-950 px-4 py-16 text-white sm:px-14 sm:py-28 xl:px-20">
         <div className="mx-auto max-w-[90rem]">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
@@ -529,7 +519,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#dfff63] px-8 py-20 sm:px-14 sm:py-28 xl:px-20">
+      <section className="bg-[#dfff63] px-4 py-16 sm:px-14 sm:py-28 xl:px-20">
         <div className="mx-auto grid max-w-[90rem] gap-10 lg:grid-cols-[.72fr_1.28fr] lg:items-center">
           <div>
             <p className="section-kicker text-slate-700">Same rhythm on every tool</p>
@@ -562,7 +552,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="proof" className="bg-[#f5f4ee] px-8 py-20 sm:px-14 sm:py-28 xl:px-20 dark:bg-[#0b1220]">
+      <section id="proof" className="bg-[#f5f4ee] px-4 py-16 sm:px-14 sm:py-28 xl:px-20 dark:bg-black">
         <div className="mx-auto max-w-[90rem]">
           <div className="max-w-3xl">
             <p className="section-kicker">Creator reviews</p>
@@ -577,7 +567,7 @@ export default function Home() {
                 className={`rounded-[2rem] p-7 shadow-sm ring-1 ring-black/5 sm:p-8 dark:ring-white/10 ${
                   index === 1 || index === 4
                     ? "bg-slate-950 text-white"
-                    : "bg-white text-slate-950 dark:bg-[#111827] dark:text-slate-50"
+                    : "bg-white text-slate-950 dark:bg-black dark:text-slate-50"
                 } ${index === 3 ? "md:col-span-2 xl:col-span-1" : ""}`}
               >
                 <div className="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
@@ -614,7 +604,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="pricing" className="bg-white px-8 py-20 sm:px-14 sm:py-28 xl:px-20 dark:bg-[#111827]">
+      <section id="pricing" className="bg-white px-4 py-16 sm:px-14 sm:py-28 xl:px-20 dark:bg-black">
         <div className="mx-auto max-w-[90rem]">
           <div className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">Simple credits</p>
@@ -633,7 +623,7 @@ export default function Home() {
                 className={`relative rounded-[2rem] border p-7 sm:p-8 ${
                   plan.featured
                     ? "border-slate-950 bg-slate-950 text-white shadow-2xl lg:py-11 dark:border-white"
-                    : "border-slate-200 bg-[#fafaf7] dark:border-white/10 dark:bg-[#0b1220]"
+                    : "border-slate-200 bg-[#fafaf7] dark:border-white/10 dark:bg-black"
                 }`}
               >
                 {plan.featured && (
@@ -670,7 +660,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="bg-[#f5f4ee] px-8 py-20 sm:px-14 sm:py-28 xl:px-20 dark:bg-[#0b1220]">
+      <section id="faq" className="bg-[#f5f4ee] px-4 py-16 sm:px-14 sm:py-28 xl:px-20 dark:bg-black">
         <div className="mx-auto grid max-w-[90rem] gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <p className="section-kicker">FAQ</p>
@@ -686,7 +676,7 @@ export default function Home() {
             {faqs.map((item) => (
               <details
                 key={item.question}
-                className="group rounded-[1.5rem] bg-white p-5 shadow-sm ring-1 ring-black/5 open:shadow-md sm:p-6 dark:bg-[#111827] dark:ring-white/10"
+                className="group rounded-[1.5rem] bg-white p-5 shadow-sm ring-1 ring-black/5 open:shadow-md sm:p-6 dark:bg-black dark:ring-white/10"
               >
                 <summary className="cursor-pointer list-none text-lg font-semibold tracking-tight marker:content-none [&::-webkit-details-marker]:hidden">
                   <span className="flex items-start justify-between gap-4">
@@ -703,12 +693,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#f5f4ee] px-8 pb-16 sm:px-14 sm:pb-24 xl:px-20 dark:bg-[#0b1220]">
-        <div className="relative mx-auto max-w-[90rem] overflow-hidden rounded-[2.5rem] bg-slate-950 px-6 py-14 text-white sm:px-12 sm:py-20">
-          <div className="ambient-orb absolute -right-24 -top-36 size-[32rem] rounded-full bg-[#dfff63] opacity-80" aria-hidden="true" />
-          <div className="ambient-orb ambient-orb-delay absolute -bottom-32 right-[18%] size-[22rem] rounded-full bg-emerald-600/50" aria-hidden="true" />
+      <section className="bg-[#f5f4ee] px-4 pb-14 sm:px-14 sm:pb-24 xl:px-20 dark:bg-black">
+        <div className="relative mx-auto max-w-[90rem] overflow-hidden rounded-[1.75rem] bg-slate-950 px-5 py-12 text-white sm:rounded-[2.5rem] sm:px-12 sm:py-20">
+          <div className="ambient-orb absolute -right-24 -top-36 hidden size-[32rem] rounded-full bg-[#dfff63] opacity-80 sm:block" aria-hidden="true" />
+          <div className="ambient-orb ambient-orb-delay absolute -bottom-32 right-[18%] hidden size-[22rem] rounded-full bg-emerald-600/50 sm:block" aria-hidden="true" />
           <div className="relative z-10 max-w-3xl">
-            <h2 className="text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">
+            <h2 className="text-3xl font-semibold tracking-[-0.05em] sm:text-6xl">
               Open the toolkit. Finish the asset.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-6 text-white/55">
@@ -721,20 +711,15 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="bg-slate-950 px-8 py-12 text-white sm:px-14 xl:px-20">
+      <footer className="bg-slate-950 px-4 py-12 text-white sm:px-14 xl:px-20">
         <div className="mx-auto grid max-w-[90rem] gap-10 md:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
-            <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="Crafvio home">
-              <span className="grid size-9 place-items-center rounded-xl bg-[#dfff63] text-slate-950">
-                <Sparkles className="size-4" aria-hidden="true" />
-              </span>
-              <span>Crafvio</span>
-            </Link>
+            <BrandLogo wordmarkClassName="text-white" />
             <p className="mt-4 max-w-sm text-sm leading-6 text-white/50">
               Browser-based AI tools for images, video, and audio — clear previews, predictable credits,
               and exports ready for real work.
             </p>
-            <div className="mt-6 flex gap-2">
+            <div className="mt-6 hidden gap-2 sm:flex">
               {["IG", "YT", "IN", "X"].map((item) => (
                 <a
                   key={item}

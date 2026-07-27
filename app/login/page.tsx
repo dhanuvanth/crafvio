@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Mail, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Mail } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { heroImages } from "@/lib/tool-images";
 
@@ -33,9 +34,7 @@ export default function LoginPage() {
           <ArrowLeft className="size-4" /> Back to Crafvio
         </Link>
         <div className="mx-auto my-auto w-full max-w-md py-14">
-          <div className="grid size-12 place-items-center rounded-2xl bg-slate-950 text-[#dfff63]">
-            <Sparkles className="size-5" />
-          </div>
+          <BrandLogo href={null} markClassName="size-12 rounded-2xl" showWordmark={false} />
           <h1 className="mt-7 text-4xl font-semibold tracking-[-.04em]">Keep your work.</h1>
           <p className="mt-3 leading-7 text-slate-500">
             Sign in to claim five introductory credits, preserve job history, and

@@ -12,12 +12,13 @@
 }
 
 .dark {
-  --background: #0b1220;
+  --background: #000000;
   --foreground: #f8fafc;
-  --surface: #0b1220;
-  --surface-elevated: #111827;
-  --muted: #94a3b8;
-  --border: rgba(248, 250, 252, 0.1);
+  --surface: #000000;
+  --surface-elevated: #0a0a0a;
+  --muted: #a3a3a3;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #dfff63;
 }
 
 @theme inline {

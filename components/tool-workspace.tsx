@@ -375,7 +375,7 @@ export function ToolWorkspace({
     >
       <section
         className={cn(
-          "w-full overflow-hidden rounded-[14px] border border-slate-200 bg-white",
+          "w-full overflow-hidden rounded-[14px] border border-slate-200 bg-white dark:border-white/10 dark:bg-black",
           compactEmptyUpload && "min-h-[430px]",
           tool.input === "prompt" && !showSettings && "min-h-[520px]",
           // Keep the preview in view while scrolling through tall job settings,
@@ -385,9 +385,9 @@ export function ToolWorkspace({
       >
         {status === "success" && result ? (
           <div className="flex flex-col">
-            <div className="flex items-center border-b border-slate-200 px-6 py-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
-                <span className="grid size-6 place-items-center rounded-full bg-emerald-100">
+            <div className="flex items-center border-b border-slate-200 px-6 py-4 dark:border-white/10">
+              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                <span className="grid size-6 place-items-center rounded-full bg-emerald-100 dark:bg-emerald-900/40">
                   <Check className="size-3.5" />
                 </span>
                 Result ready
@@ -450,10 +450,10 @@ export function ToolWorkspace({
                     className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.35)]"
                     style={{ left: `${comparePosition}%`, transform: "translateX(-50%)" }}
                   >
-                    <span className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-slate-950 shadow-xl">
+                    <span className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-slate-950 shadow-xl dark:bg-black dark:text-slate-100">
                       <span className="flex gap-0.5">
-                        <span className="h-3 w-0.5 rounded-full bg-slate-950" />
-                        <span className="h-3 w-0.5 rounded-full bg-slate-950" />
+                        <span className="h-3 w-0.5 rounded-full bg-slate-950 dark:bg-slate-100" />
+                        <span className="h-3 w-0.5 rounded-full bg-slate-950 dark:bg-slate-100" />
                       </span>
                     </span>
                   </div>
@@ -484,7 +484,7 @@ export function ToolWorkspace({
                       <Sparkles className="size-8" />
                     </div>
                     <h2 className="mt-6 text-2xl font-semibold">Video preview ready</h2>
-                    <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                    <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
                       The finished clip will play here with download controls once a real provider is connected.
                     </p>
                   </div>
@@ -492,21 +492,21 @@ export function ToolWorkspace({
               ) : (
                 <div className="grid min-h-[280px] place-items-center p-8 text-center">
                   <div>
-                    <div className="mx-auto grid size-20 place-items-center rounded-lg bg-white shadow-sm ring-1 ring-slate-200">
-                      <FileText className="size-8 text-slate-500" />
+                    <div className="mx-auto grid size-20 place-items-center rounded-lg bg-white shadow-sm ring-1 ring-slate-200 dark:bg-black dark:ring-white/10">
+                      <FileText className="size-8 text-slate-500 dark:text-slate-400" />
                     </div>
                     <h2 className="mt-6 text-2xl font-semibold">Output ready</h2>
-                    <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                    <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
                       Your mock {tool.output.toLowerCase()} is ready. Real processing will plug into this same job boundary.
                     </p>
                   </div>
                 </div>
               )}
             </div>
-            <div className="flex flex-col gap-3 border-t border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-black">
               <div>
                 <p className="text-sm font-semibold">{tool.output}</p>
-                <p className="text-xs text-slate-500">Mock provider · no credits charged in local mode</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Mock provider · no credits charged in local mode</p>
               </div>
               <Button asChild>
                 <a href={result} target="_blank" rel="noreferrer">
@@ -516,20 +516,20 @@ export function ToolWorkspace({
             </div>
           </div>
         ) : waiting ? (
-          <div className="grid min-h-[590px] place-items-center px-6 text-center">
+          <div className="grid min-h-[320px] place-items-center px-6 text-center sm:min-h-[590px]">
             <div>
-              <div className="mx-auto grid size-20 place-items-center rounded-lg bg-[#dfff63]">
+              <div className="mx-auto grid size-20 place-items-center rounded-lg bg-[#dfff63] text-slate-950">
                 <LoaderCircle className="size-8 animate-spin" />
               </div>
               <h2 className="mt-6 text-2xl font-semibold">
                 {status === "uploading" ? "Securing your upload" : "Forging the result"}
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
                 {status === "uploading"
                   ? "Your browser is sending the file through a short-lived signed route."
                   : "The provider is processing the job. Credits are finalized only after success."}
               </p>
-              <div className="mx-auto mt-7 h-1.5 w-60 overflow-hidden rounded-full bg-slate-100">
+              <div className="mx-auto mt-7 h-1.5 w-60 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
                 <div className="progress-bar h-full rounded-full bg-slate-950" />
               </div>
             </div>
@@ -541,14 +541,14 @@ export function ToolWorkspace({
               showSettings ? "flex flex-col" : "grid min-h-[520px] lg:grid-cols-2 lg:items-stretch",
             )}
           >
-            <div className="flex flex-col rounded-[14px] border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            <div className="flex flex-col rounded-[14px] border border-slate-200 bg-slate-50 p-4 sm:p-5 dark:border-white/10 dark:bg-black">
               <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-lg bg-violet-100 text-violet-700">
+                <span className="grid size-10 place-items-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
                   <Sparkles className="size-5" />
                 </span>
                 <div>
                   <p className="font-semibold">Describe the result</p>
-                  <p className="text-xs text-slate-500">Use text alone, or add a reference image first.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Use text alone, or add a reference image first.</p>
                 </div>
               </div>
 
@@ -556,29 +556,29 @@ export function ToolWorkspace({
                 <button
                   type="button"
                   className={cn(
-                    "mt-5 rounded-[14px] border border-dashed border-slate-300 bg-white p-4 text-left transition hover:border-slate-500",
-                    file && "border-solid border-slate-200",
+                    "mt-5 rounded-[14px] border border-dashed border-slate-300 bg-white p-4 text-left transition hover:border-slate-500 dark:border-white/20 dark:bg-black dark:hover:border-white/30 dark:hover:bg-white/10",
+                    file && "border-solid border-slate-200 dark:border-white/10",
                   )}
                   onClick={() => inputRef.current?.click()}
                 >
                   {preview && file?.type.startsWith("image/") ? (
                     <div className="flex items-center gap-3">
-                      <div className="checkerboard relative size-16 overflow-hidden rounded-md border border-slate-200">
+                      <div className="checkerboard relative size-16 overflow-hidden rounded-md border border-slate-200 dark:border-white/10">
                         <Image src={preview} alt="Reference upload" fill unoptimized className="object-cover" />
                       </div>
                       <div>
                         <p className="text-sm font-semibold">Reference image added</p>
-                        <p className="text-xs text-slate-500">Click to replace it, or use Start over to clear.</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Click to replace it, or use Start over to clear.</p>
                       </div>
                     </div>
                   ) : (
                     <div className="flex items-center gap-3">
-                      <span className="grid size-10 place-items-center rounded-md bg-[#dfff63]">
-                        <UploadCloud className="size-5" />
+                      <span className="grid size-10 place-items-center rounded-md bg-[#dfff63] text-slate-950">
+                        <UploadCloud className="size-5 text-slate-950" />
                       </span>
                       <div>
                         <p className="text-sm font-semibold">Optional reference upload</p>
-                        <p className="text-xs text-slate-500">{tool.uploadHelp}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{tool.uploadHelp}</p>
                       </div>
                     </div>
                   )}
@@ -589,7 +589,7 @@ export function ToolWorkspace({
                 value={prompt}
                 onChange={(event) => setPrompt(event.target.value)}
                 className={cn(
-                  "mt-5 w-full resize-y rounded-[14px] border border-slate-200 bg-white p-5 text-base leading-7 outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100",
+                  "mt-5 w-full resize-y rounded-[14px] border border-slate-200 bg-white p-5 text-base leading-7 outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100 dark:border-white/10 dark:bg-black dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-white/30 dark:focus:ring-white/10",
                   showSettings ? "min-h-36" : "min-h-44 flex-1",
                 )}
                 placeholder={
@@ -599,7 +599,7 @@ export function ToolWorkspace({
                 }
                 aria-label={`${tool.name} prompt`}
               />
-              <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span>Provider safety filters apply</span>
                 <span>{prompt.length} / 1,500</span>
               </div>
@@ -607,7 +607,7 @@ export function ToolWorkspace({
 
             <div
               className={cn(
-                "flex flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white",
+                "flex flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white dark:border-white/10 dark:bg-black",
                 !showSettings && "min-h-[22rem]",
               )}
             >
@@ -625,11 +625,11 @@ export function ToolWorkspace({
                   )}
                 </div>
               </div>
-              <div className="border-t border-slate-200 p-4">
+              <div className="border-t border-slate-200 p-4 dark:border-white/10">
                 <p className="text-sm font-semibold">
                   {tool.category === "video" ? "Generated video will appear here" : "Generated image will appear here"}
                 </p>
-                <p className="mt-1 text-xs leading-5 text-slate-500">
+                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
                   {showSettings
                     ? "Preview moved below your prompt so job settings can sit beside this workspace."
                     : "Start typing to open job settings on the right and keep writing with a full-width prompt."}
@@ -722,7 +722,7 @@ export function ToolWorkspace({
                 <div className="absolute right-4 top-4 flex items-center gap-2">
                   <button
                     type="button"
-                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50"
+                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50 dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
                     onClick={(event) => {
                       event.stopPropagation();
                       inputRef.current?.click();
@@ -743,7 +743,7 @@ export function ToolWorkspace({
                 </div>
               </div>
             ) : isVideoPreview ? (
-              <div className="relative grid min-h-[590px] place-items-center bg-slate-950 p-4">
+              <div className="relative grid min-h-[320px] place-items-center bg-slate-950 p-4 sm:min-h-[590px]">
                 <video
                   src={preview}
                   controls
@@ -752,7 +752,7 @@ export function ToolWorkspace({
                 <div className="absolute right-4 top-4 flex items-center gap-2">
                   <button
                     type="button"
-                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50"
+                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50 dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
                     onClick={(event) => {
                       event.stopPropagation();
                       inputRef.current?.click();
@@ -773,20 +773,20 @@ export function ToolWorkspace({
                 </div>
               </div>
             ) : (
-              <div className="relative grid min-h-[590px] place-items-center bg-slate-50 p-8 text-center">
+              <div className="relative grid min-h-[320px] place-items-center bg-slate-50 p-6 text-center dark:bg-black sm:min-h-[590px] sm:p-8">
                 <div className="max-w-md">
-                  <div className="mx-auto grid size-20 place-items-center rounded-lg bg-white shadow-sm ring-1 ring-slate-200">
-                    <FileText className="size-8 text-slate-500" />
+                  <div className="mx-auto grid size-20 place-items-center rounded-lg bg-white shadow-sm ring-1 ring-slate-200 dark:bg-black dark:ring-white/10">
+                    <FileText className="size-8 text-slate-500 dark:text-slate-400" />
                   </div>
                   <h2 className="mt-6 text-2xl font-semibold">File ready</h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                  <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                     Your upload is ready for {tool.shortName.toLowerCase()}.
                   </p>
                 </div>
                 <div className="absolute right-4 top-4 flex items-center gap-2">
                   <button
                     type="button"
-                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50"
+                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50 dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
                     onClick={(event) => {
                       event.stopPropagation();
                       inputRef.current?.click();
@@ -840,21 +840,21 @@ export function ToolWorkspace({
                 "grid w-full max-w-4xl items-center gap-8 rounded-2xl border-2 border-dashed p-6 transition md:p-8",
                 uploadProofVariant === "image-only" && "md:grid-cols-[0.95fr_1.05fr]",
                 isDragging
-                  ? "border-slate-950 bg-[#dfff63]/25 shadow-[0_0_0_6px_rgba(223,255,99,0.35)]"
-                  : "border-slate-300 bg-white/70 hover:border-slate-500 hover:bg-white",
+                  ? "border-[#dfff63] bg-[#dfff63]/25 shadow-[0_0_0_6px_rgba(223,255,99,0.35)] dark:border-[#dfff63] dark:bg-[#dfff63]/20"
+                  : "border-slate-300 bg-white/70 hover:border-slate-500 hover:bg-white dark:border-white/20 dark:bg-black/70 dark:hover:border-[#dfff63]/60 dark:hover:bg-[#dfff63]/5",
               )}
             >
               <div className={cn("text-center", uploadProofVariant === "image-only" && "md:text-left")}>
                 <div
                   className={cn(
-                    "mx-auto grid size-16 place-items-center rounded-lg bg-[#dfff63]",
+                    "mx-auto grid size-16 place-items-center rounded-lg bg-[#dfff63] text-slate-950",
                     uploadProofVariant === "image-only" && "md:mx-0",
                   )}
                 >
-                  <UploadCloud className="size-7" />
+                  <UploadCloud className="size-7 text-slate-950" />
                 </div>
                 <h2 className="mt-5 text-2xl font-semibold">{tool.uploadTitle}</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                   Drag your file inside this dotted area, or choose it from your device. {tool.uploadHelp}
                 </p>
                 <Button className="mt-5" variant="secondary" type="button">
@@ -862,7 +862,7 @@ export function ToolWorkspace({
                 </Button>
               </div>
               {uploadProofVariant === "image-only" && (
-                <div className="relative hidden overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-sm md:block">
+                <div className="relative hidden overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-sm md:block dark:border-white/10 dark:bg-black">
                   <div
                     className="aspect-square bg-cover bg-center"
                     style={{ backgroundImage: `url('${getProofImage(tool)}')` }}
@@ -884,8 +884,8 @@ export function ToolWorkspace({
       </section>
 
       {showSettings && (
-      <aside className="w-full rounded-[14px] border border-slate-200 bg-white p-5">
-        <p className="text-xs font-semibold uppercase tracking-[.15em] text-slate-400">Job settings</p>
+      <aside className="w-full rounded-[14px] border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-black">
+        <p className="text-xs font-semibold uppercase tracking-[.15em] text-slate-400 dark:text-slate-400">Job settings</p>
         <h2 className="mt-2 text-xl font-semibold">{tool.shortName}</h2>
         <div className="mt-7">
           <label className="text-sm font-semibold">Model tier</label>
@@ -896,13 +896,13 @@ export function ToolWorkspace({
                 className={cn(
                   "flex items-center justify-between rounded-lg border px-4 py-3.5 text-left text-sm font-semibold capitalize transition",
                   option === modelTier
-                    ? "border-slate-950 bg-slate-950 text-white"
-                    : "border-slate-200 hover:border-slate-400",
+                    ? "border-slate-950 bg-slate-950 text-white dark:border-[#dfff63] dark:bg-[#dfff63] dark:text-black"
+                    : "border-slate-200 hover:border-slate-400 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/10",
                 )}
                 onClick={() => setModelTier(option)}
               >
                 {option}
-                {option === modelTier && <Check className="size-4 text-[#dfff63]" />}
+                {option === modelTier && <Check className="size-4 text-[#dfff63] dark:text-black" />}
               </button>
             ))}
           </div>
@@ -916,13 +916,13 @@ export function ToolWorkspace({
                 className={cn(
                   "flex items-center justify-between rounded-lg border px-4 py-3.5 text-left text-sm font-semibold transition",
                   option === mode
-                    ? "border-slate-950 bg-slate-950 text-white"
-                    : "border-slate-200 hover:border-slate-400",
+                    ? "border-slate-950 bg-slate-950 text-white dark:border-[#dfff63] dark:bg-[#dfff63] dark:text-black"
+                    : "border-slate-200 hover:border-slate-400 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/10",
                 )}
                 onClick={() => setMode(option)}
               >
                 {option}
-                {option === mode && <Check className="size-4 text-[#dfff63]" />}
+                {option === mode && <Check className="size-4 text-[#dfff63] dark:text-black" />}
               </button>
             ))}
           </div>
@@ -930,7 +930,7 @@ export function ToolWorkspace({
         <div className="mt-7 space-y-4">
           <div>
             <p className="text-sm font-semibold">Configuration</p>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
+            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
               These controls mirror the options we will request from each provider route.
             </p>
           </div>
@@ -939,7 +939,7 @@ export function ToolWorkspace({
               {configuration.label}
               {configuration.type === "select" ? (
                 <select
-                  className="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium outline-none transition focus:border-slate-500 focus:ring-4 focus:ring-slate-100"
+                  className="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium outline-none transition focus:border-slate-500 focus:ring-4 focus:ring-slate-100 dark:border-white/10 dark:bg-black dark:text-slate-100 dark:focus:border-white/30 dark:focus:ring-white/10"
                   value={configurationValues[configuration.id] ?? configuration.defaultValue}
                   onChange={(event) =>
                     setConfigurationValues((current) => ({
@@ -956,7 +956,7 @@ export function ToolWorkspace({
                 </select>
               ) : (
                 <input
-                  className="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100"
+                  className="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100 dark:border-white/10 dark:bg-black dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-white/30 dark:focus:ring-white/10"
                   value={configurationValues[configuration.id] ?? configuration.defaultValue}
                   placeholder={configuration.placeholder}
                   onChange={(event) =>
@@ -968,7 +968,7 @@ export function ToolWorkspace({
                 />
               )}
               {configuration.help && (
-                <span className="mt-1 block text-xs font-normal leading-5 text-slate-500">
+                <span className="mt-1 block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">
                   {configuration.help}
                 </span>
               )}
@@ -977,18 +977,18 @@ export function ToolWorkspace({
         </div>
         {isObjectRemover && (
           <div className="mt-7 space-y-4">
-            <div className="rounded-lg border border-slate-200 p-4">
+            <div className="rounded-lg border border-slate-200 p-4 dark:border-white/10">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold">Mask controls</p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     {isBrushMode ? "Click the image to paint removal points." : "Click the image to place the box."}
                   </p>
                 </div>
-                {isBrushMode ? <Brush className="size-4 text-slate-400" /> : <Square className="size-4 text-slate-400" />}
+                {isBrushMode ? <Brush className="size-4 text-slate-400 dark:text-slate-400" /> : <Square className="size-4 text-slate-400 dark:text-slate-400" />}
               </div>
               {isBrushMode && (
-                <label className="mt-4 block text-xs font-semibold text-slate-500">
+                <label className="mt-4 block text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Brush size
                   <input
                     className="mt-2 w-full accent-slate-950"
@@ -1001,7 +1001,7 @@ export function ToolWorkspace({
                 </label>
               )}
             </div>
-            <label className="flex gap-3 rounded-lg border border-slate-200 p-4 text-sm">
+            <label className="flex gap-3 rounded-lg border border-slate-200 p-4 text-sm dark:border-white/10">
               <input
                 type="checkbox"
                 className="mt-1 size-4 accent-slate-950"
@@ -1013,30 +1013,30 @@ export function ToolWorkspace({
                   <ShieldCheck className="size-4 text-emerald-600" />
                   I can modify this image
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-slate-500">
+                <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">
                   Required for object, text, or distraction removal.
                 </span>
               </span>
             </label>
           </div>
         )}
-        <div className="mt-7 rounded-lg bg-slate-50 p-4">
+        <div className="mt-7 rounded-lg bg-slate-50 p-4 dark:bg-black">
           <div className="flex items-center justify-between gap-4 text-sm">
-            <span className="text-slate-500">Processing estimate</span>
+            <span className="text-slate-500 dark:text-slate-400">Processing estimate</span>
             <strong className="text-right">
               {estimatedTokens.toLocaleString()} tokens · {tool.credits} credits
             </strong>
           </div>
-          <div className="mt-3 border-t border-slate-200 pt-3" />
+          <div className="mt-3 border-t border-slate-200 pt-3 dark:border-white/10" />
           <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-500">Output</span>
+            <span className="text-slate-500 dark:text-slate-400">Output</span>
             <strong className="text-right">{tool.output}</strong>
           </div>
         </div>
         {status === "error" && error && (
-          <div className="mt-4 flex gap-3 rounded-lg bg-red-50 p-4 text-sm text-red-800" role="alert">
+          <div className="mt-4 flex gap-3 rounded-lg bg-red-50 p-4 text-sm text-red-800 dark:bg-red-950/30 dark:text-red-300" role="alert">
             <AlertCircle className="mt-0.5 size-4 shrink-0" />
-            <span>{error} <span className="block pt-1 text-xs text-red-600">Ref: PF-DEMO</span></span>
+            <span>{error} <span className="block pt-1 text-xs text-red-600 dark:text-red-400">Ref: PF-DEMO</span></span>
           </div>
         )}
         <Button className="mt-5 w-full" variant="lime" size="lg" onClick={runJob} disabled={waiting}>
@@ -1063,11 +1063,11 @@ export function ToolWorkspace({
           <RefreshCw className="size-4" /> Start over
         </Button>
         {tool.slug === "background-remover" && (
-          <p className="mt-3 text-xs leading-5 text-slate-500">
+          <p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
             Transparent PNG is always used for cutouts, so format options stay fixed.
           </p>
         )}
-        <div className="mt-5 flex gap-2.5 text-xs leading-5 text-slate-500">
+        <div className="mt-5 flex gap-2.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
           <LockKeyhole className="mt-0.5 size-4 shrink-0" />
           <p>
             {tool.tier === "limited"

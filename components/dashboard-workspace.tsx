@@ -86,14 +86,14 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
   }, [openCategories]);
 
   return (
-    <main className="relative min-h-[calc(100vh-4.5rem)] bg-[#f5f5f0]">
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+    <main className="relative min-h-[calc(100vh-4.5rem)] bg-[#f5f5f0] dark:bg-black">
+      <div className="fixed bottom-5 right-5 z-50 hidden flex-col items-end gap-2 md:flex">
         {debugOpen && (
-          <div className="w-72 rounded-[14px] border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/15">
+          <div className="w-72 rounded-[14px] border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-black">
             <p className="text-[10px] font-bold uppercase tracking-[.14em] text-slate-400">Debug layout</p>
             <div className="mt-4 space-y-4">
               <div>
-                <p className="text-xs font-semibold text-slate-700">Upload proof card</p>
+                <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Upload proof card</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {(
                     [
@@ -107,8 +107,8 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                       className={cn(
                         "rounded-[12px] border px-2.5 py-2 text-left text-xs font-semibold transition",
                         prefs.uploadProof === value
-                          ? "border-slate-950 bg-slate-950 text-white"
-                          : "border-slate-200 text-slate-600 hover:border-slate-400",
+                          ? "border-slate-950 bg-slate-950 text-white dark:border-[#dfff63] dark:bg-[#dfff63] dark:text-black"
+                          : "border-slate-200 text-slate-600 hover:border-slate-400 dark:border-white/10 dark:text-slate-300 dark:hover:border-white/30",
                       )}
                       onClick={() => updatePrefs({ uploadProof: value })}
                     >
@@ -118,7 +118,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                 </div>
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-700">Showcase caption</p>
+                <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Showcase caption</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {(
                     [
@@ -132,8 +132,8 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                       className={cn(
                         "rounded-[12px] border px-2.5 py-2 text-left text-xs font-semibold transition",
                         prefs.showcaseCaption === value
-                          ? "border-slate-950 bg-slate-950 text-white"
-                          : "border-slate-200 text-slate-600 hover:border-slate-400",
+                          ? "border-slate-950 bg-slate-950 text-white dark:border-[#dfff63] dark:bg-[#dfff63] dark:text-black"
+                          : "border-slate-200 text-slate-600 hover:border-slate-400 dark:border-white/10 dark:text-slate-300 dark:hover:border-white/30",
                       )}
                       onClick={() => updatePrefs({ showcaseCaption: value })}
                     >
@@ -147,7 +147,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
         )}
         <button
           type="button"
-          className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[.12em] text-slate-700 shadow-lg shadow-slate-900/10 transition hover:border-slate-400"
+          className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[.12em] text-slate-700 shadow-lg shadow-slate-900/10 transition hover:border-slate-400 dark:border-white/10 dark:bg-black dark:text-slate-200 dark:hover:border-white/30"
           onClick={() => setDebugOpen((open) => !open)}
           aria-expanded={debugOpen}
         >
@@ -158,7 +158,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
       <div className="mx-auto grid max-w-[1700px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] xl:px-7">
         <aside
           ref={sidebarRef}
-          className="self-start rounded-lg border border-slate-200 bg-white p-3 shadow-sm lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:overflow-auto"
+          className="self-start rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-black lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:max-h-none lg:overflow-auto max-lg:max-h-[22rem] max-lg:overflow-auto"
         >
           <div className="px-3 pb-3 pt-2">
             <p className="section-kicker">
@@ -178,7 +178,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                   ref={(node) => {
                     categoryRefs.current[category.id] = node;
                   }}
-                  className="rounded-lg border border-slate-200"
+                  className="rounded-lg border border-slate-200 dark:border-white/10"
                 >
                   <button
                     type="button"
@@ -193,12 +193,12 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                     }}
                     aria-expanded={isOpen}
                   >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-md bg-slate-100">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-md bg-slate-100 dark:bg-white/10">
                       <CategoryIcon className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">{category.name}</span>
-                      <span className="block truncate text-xs text-slate-500">
+                      <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
                         {category.description}
                       </span>
                     </span>
@@ -210,7 +210,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-slate-200 p-2">
+                    <div className="border-t border-slate-200 p-2 dark:border-white/10">
                       {category.tools.map((tool) => {
                         const ToolIcon = imageIconMap[tool.slug] ?? Sparkles;
                         const isActive = tool.slug === activeTool.slug;
@@ -221,14 +221,16 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                             className={cn(
                               "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium transition",
                               isActive
-                                ? "bg-slate-950 text-white"
-                                : "text-slate-600 hover:bg-slate-100 hover:text-slate-950",
+                                ? "bg-slate-950 text-white dark:bg-[#dfff63] dark:text-black"
+                                : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white",
                             )}
                           >
                             <ToolIcon
                               className={cn(
                                 "size-4 shrink-0",
-                                isActive ? "text-[#dfff63]" : "text-slate-400",
+                                isActive
+                                  ? "text-[#dfff63] dark:text-black"
+                                  : "text-slate-400",
                               )}
                             />
                             <span className="min-w-0 flex-1 truncate">{tool.name}</span>
@@ -244,7 +246,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
         </aside>
 
         <section className="min-w-0 space-y-4">
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm sm:px-5">
+          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-black sm:px-5">
             <div className="flex items-center gap-3">
                 <span className={`grid size-10 shrink-0 place-items-center rounded-lg tool-icon-${activeTool.accent}`}>
                   <ActiveIcon className="size-5" />
@@ -253,17 +255,17 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                   <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
                     {activeTool.name}
                   </h2>
-                  <p className="mt-1 max-w-3xl truncate text-sm text-slate-500">
+                  <p className="mt-1 max-w-3xl truncate text-sm text-slate-500 dark:text-slate-400">
                     {activeTool.description}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[0.68rem] font-semibold text-slate-500">
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[0.68rem] font-semibold text-slate-500 dark:bg-white/10 dark:text-slate-300">
                       {activeTool.tier === "limited" ? "Free preview" : "Credit-based"}
                     </span>
                     {activeTool.modelTiers.map((tier) => (
                       <span
                         key={tier}
-                        className="rounded-full bg-[#f5f5f0] px-2.5 py-1 text-[0.68rem] font-semibold capitalize text-slate-500"
+                        className="rounded-full bg-[#f5f5f0] px-2.5 py-1 text-[0.68rem] font-semibold capitalize text-slate-500 dark:bg-white/10 dark:text-slate-300"
                       >
                         {tier}
                       </span>
@@ -279,21 +281,21 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
             uploadProofVariant={prefs.uploadProof}
           />
 
-          <Card className="rounded-[14px] p-5 sm:p-6">
+          <Card className="rounded-[14px] p-5 sm:p-6 dark:border-white/10 dark:bg-black">
             <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
               <div>
                 <p className="section-kicker">Showcase</p>
                 <h3 className="mt-1 text-2xl font-semibold tracking-tight">
                   See the result before you spend time on exports.
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-slate-500">
+                <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
                   {activeTool.modelUseCase} This area is reserved for a GIF,
                   comparison, or finished-output walkthrough for the selected
                   solution.
                 </p>
               </div>
               <div
-                className="relative min-h-[22rem] overflow-hidden rounded-[14px] border border-slate-200 bg-cover bg-center"
+                className="relative hidden min-h-[22rem] overflow-hidden rounded-[14px] border border-slate-200 bg-cover bg-center dark:border-white/10 md:block"
                 style={{ backgroundImage: `url('${toolImages[activeTool.slug]}')` }}
                 role="img"
                 aria-label={`${activeTool.name} showcase preview`}
@@ -315,13 +317,13 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
             </div>
           </Card>
 
-          <Card className="rounded-lg p-5 sm:p-6">
+          <Card className="rounded-lg p-5 sm:p-6 dark:border-white/10 dark:bg-black">
             <p className="section-kicker">More solutions</p>
             <div className="mt-1 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <h3 className="text-2xl font-semibold tracking-tight">
                 Explore the AI toolkit
               </h3>
-              <p className="max-w-md text-sm leading-6 text-slate-500">
+              <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
                 Pick another outcome when you want a different edit, generation,
                 restoration, or cleanup.
               </p>
@@ -333,7 +335,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                   <Link
                     key={tool.slug}
                     href={`/tools/${tool.slug}`}
-                    className="group overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/8"
+                    className="group overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/8 dark:border-white/10 dark:bg-black dark:hover:shadow-black/40"
                   >
                     <div
                       className="relative h-40 overflow-hidden bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
@@ -350,7 +352,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                       <p className="text-base font-semibold tracking-tight">
                         {tool.name}
                       </p>
-                      <p className="mt-2 text-sm leading-6 text-slate-500">
+                      <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                         {tool.description}
                       </p>
                     </div>

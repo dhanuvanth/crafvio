@@ -1,4 +1,4 @@
-export const THEME_STORAGE_KEY = "crafvio_theme";
+export const THEME_STORAGE_KEY = "crafvio_theme_v2";
 
 export type ThemeMode = "light" | "dark";
 
@@ -25,5 +25,5 @@ export function readStoredTheme(): ThemeMode | null {
 }
 
 export function resolveInitialTheme(): ThemeMode {
-  return readStoredTheme() ?? getSystemTheme();
+  return readStoredTheme() ?? "light";
 }

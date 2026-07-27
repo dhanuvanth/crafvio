@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { toolCategories, toolCategoryMeta, tools } from "@/lib/tool-catalog";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const searchableTools = [
@@ -125,22 +126,17 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f5f0] text-slate-950 dark:bg-[#0b1220] dark:text-slate-50">
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[#f5f5f0]/90 backdrop-blur-xl dark:border-white/10 dark:bg-[#0b1220]/90">
+    <div className="min-h-screen bg-[#f5f5f0] text-slate-950 dark:bg-black dark:text-slate-50">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[#f5f5f0]/90 backdrop-blur-xl dark:border-white/10 dark:bg-black/90">
         <div className="mx-auto flex h-18 max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-7">
-          <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-xl bg-slate-950 text-[#dfff63] dark:bg-white dark:text-slate-950">
-              <Sparkles className="size-4" />
-            </span>
-            Crafvio
-          </Link>
+          <BrandLogo />
           <div className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
-            <nav className="flex items-center gap-7 text-sm font-medium text-slate-600">
+            <nav className="flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
               {categories.map((category) => (
                 <div key={category.name} className="relative">
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 rounded-full px-1 py-2 transition hover:text-slate-950"
+                    className="inline-flex items-center gap-1.5 rounded-full px-1 py-2 transition hover:text-slate-950 dark:hover:text-slate-50"
                     onClick={() =>
                       setOpenCategory((current) => (current === category.name ? null : category.name))
                     }
@@ -151,24 +147,24 @@ export function AppShell({
                   <div
                     className={
                       openCategory === category.name
-                        ? "visible absolute left-0 top-11 w-64 rounded-lg border border-slate-200 bg-white p-2 opacity-100 shadow-2xl shadow-slate-900/12 transition"
-                        : "invisible absolute left-0 top-11 w-64 rounded-lg border border-slate-200 bg-white p-2 opacity-0 shadow-2xl shadow-slate-900/12 transition"
+                        ? "visible absolute left-0 top-11 w-64 rounded-lg border border-slate-200 bg-white p-2 opacity-100 shadow-2xl shadow-slate-900/12 transition dark:border-white/10 dark:bg-black"
+                        : "invisible absolute left-0 top-11 w-64 rounded-lg border border-slate-200 bg-white p-2 opacity-0 shadow-2xl shadow-slate-900/12 transition dark:border-white/10 dark:bg-black"
                     }
                   >
                     <Link
                       href={category.href}
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-950 hover:bg-slate-100"
+                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-950 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/10"
                       onClick={() => setOpenCategory(null)}
                     >
                       <ImageIcon className="size-4 text-slate-400" />
                       All {category.name}
                     </Link>
-                    <div className="mt-1 border-t border-slate-100 pt-1">
+                    <div className="mt-1 border-t border-slate-100 pt-1 dark:border-white/10">
                       {category.items.map(([label, href]) => (
                         <Link
                           key={label}
                           href={href}
-                          className="block rounded-md px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-950"
+                          className="block rounded-md px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-slate-100"
                           onClick={() => setOpenCategory(null)}
                         >
                           {label}
@@ -198,14 +194,14 @@ export function AppShell({
                 onFocus={() => setSearchOpen(true)}
                 onBlur={() => window.setTimeout(() => setSearchOpen(false), 120)}
                 placeholder="Search tools or intent"
-                className="h-10 w-full rounded-full border border-slate-200 bg-white pl-9 pr-4 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-300 focus:ring-4 focus:ring-[#dfff63]/35"
+                className="h-10 w-full rounded-full border border-slate-200 bg-white pl-9 pr-4 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-300 focus:ring-4 focus:ring-[#dfff63]/35 dark:border-white/10 dark:bg-black dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-white/20"
                 autoComplete="off"
               />
               <div
                 className={
                   searchOpen
-                    ? "visible absolute right-0 top-12 w-[22rem] rounded-lg border border-slate-200 bg-white p-2 opacity-100 shadow-2xl shadow-slate-900/12 transition"
-                    : "invisible absolute right-0 top-12 w-[22rem] rounded-lg border border-slate-200 bg-white p-2 opacity-0 shadow-2xl shadow-slate-900/12 transition"
+                    ? "visible absolute right-0 top-12 w-[22rem] rounded-lg border border-slate-200 bg-white p-2 opacity-100 shadow-2xl shadow-slate-900/12 transition dark:border-white/10 dark:bg-black"
+                    : "invisible absolute right-0 top-12 w-[22rem] rounded-lg border border-slate-200 bg-white p-2 opacity-0 shadow-2xl shadow-slate-900/12 transition dark:border-white/10 dark:bg-black"
                 }
               >
                 <p className="px-3 py-2 text-xs font-medium text-slate-400">
@@ -216,19 +212,19 @@ export function AppShell({
                     <Link
                       key={`${result.category}-${result.name}`}
                       href={result.href}
-                      className="block rounded-md px-3 py-2 transition hover:bg-slate-100"
+                      className="block rounded-md px-3 py-2 transition hover:bg-slate-100 dark:hover:bg-white/10"
                       onClick={() => {
                         setSearchOpen(false);
                         setSearchQuery("");
                       }}
                     >
                       <span className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-medium text-slate-950">{result.name}</span>
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.68rem] font-medium text-slate-500">
+                        <span className="text-sm font-medium text-slate-950 dark:text-slate-100">{result.name}</span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.68rem] font-medium text-slate-500 dark:bg-white/10 dark:text-slate-400">
                           {result.category}
                         </span>
                       </span>
-                      <span className="mt-1 block truncate text-xs text-slate-500">
+                      <span className="mt-1 block truncate text-xs text-slate-500 dark:text-slate-400">
                         {result.description}
                       </span>
                     </Link>
@@ -239,23 +235,23 @@ export function AppShell({
             <div className="relative">
               <button
                 type="button"
-                className="grid size-10 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition hover:bg-slate-50"
+                className="grid size-10 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition hover:bg-slate-50 dark:bg-black dark:ring-white/10 dark:hover:bg-white/10"
                 aria-label="Open profile menu"
                 aria-expanded={profileOpen}
                 onClick={() => setProfileOpen((open) => !open)}
               >
-                <UserCircle className="size-5 text-slate-700" />
+                <UserCircle className="size-5 text-slate-700 dark:text-slate-300" />
               </button>
               <div
                 className={
                   profileOpen
-                    ? "visible absolute right-0 top-12 w-56 rounded-lg border border-slate-200 bg-white p-2 opacity-100 shadow-xl shadow-slate-900/10 transition"
-                    : "invisible absolute right-0 top-12 w-56 rounded-lg border border-slate-200 bg-white p-2 opacity-0 shadow-xl shadow-slate-900/10 transition"
+                    ? "visible absolute right-0 top-12 w-56 rounded-lg border border-slate-200 bg-white p-2 opacity-100 shadow-xl shadow-slate-900/10 transition dark:border-white/10 dark:bg-black"
+                    : "invisible absolute right-0 top-12 w-56 rounded-lg border border-slate-200 bg-white p-2 opacity-0 shadow-xl shadow-slate-900/10 transition dark:border-white/10 dark:bg-black"
                 }
               >
                 <div className="px-3 py-2">
-                  <p className="text-sm font-medium">Crafvio account</p>
-                  <p className="mt-1 text-xs text-slate-500">Trial workspace</p>
+                  <p className="text-sm font-medium dark:text-slate-100">Crafvio account</p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Trial workspace</p>
                 </div>
                 <button
                   type="button"
@@ -271,7 +267,7 @@ export function AppShell({
                   </span>
                   <span className="font-semibold">5</span>
                 </button>
-                <Link href="/login" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100" onClick={() => setProfileOpen(false)}>
+                <Link href="/login" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10" onClick={() => setProfileOpen(false)}>
                   <LogOut className="size-4" />
                   Sign out
                 </Link>
@@ -283,18 +279,18 @@ export function AppShell({
       {children}
       {pricingOpen && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/55 px-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="credit-pack-title">
-          <div className="w-full max-w-3xl overflow-hidden rounded-[2rem] bg-white shadow-2xl">
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200 p-6">
+          <div className="w-full max-w-3xl overflow-hidden rounded-[2rem] bg-white shadow-2xl dark:bg-black">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 p-6 dark:border-white/10">
               <div>
                 <p className="section-kicker">Credit packs</p>
-                <h2 id="credit-pack-title" className="mt-2 text-2xl font-semibold tracking-tight">Buy credits when you need HD exports</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <h2 id="credit-pack-title" className="mt-2 text-2xl font-semibold tracking-tight dark:text-slate-100">Buy credits when you need HD exports</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                   Placeholder purchase boundary. Razorpay checkout will connect here.
                 </p>
               </div>
               <button
                 type="button"
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-slate-100 transition hover:bg-slate-200"
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-slate-100 transition hover:bg-slate-200 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20"
                 aria-label="Close credit packs"
                 onClick={() => setPricingOpen(false)}
               >
@@ -306,13 +302,13 @@ export function AppShell({
                 ["Starter", "₹999", "120 credits", ["HD image exports", "Small creator tests", "Failure refunds"]],
                 ["Creator", "₹2,499", "360 credits", ["Best first paid pack", "Image + video AI", "Priority processing boundary"]],
               ].map(([name, price, credits, features]) => (
-                <div key={name as string} className={(name === "Creator" ? "bg-slate-950 text-white" : "bg-[#f5f5f0] text-slate-950") + " rounded-[1.5rem] p-5"}>
+                <div key={name as string} className={(name === "Creator" ? "bg-slate-950 text-white" : "bg-[#f5f5f0] text-slate-950 dark:bg-black dark:text-slate-100") + " rounded-[1.5rem] p-5"}>
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-lg font-semibold">{name as string}</h3>
-                    <CreditCard className={name === "Creator" ? "size-5 text-[#dfff63]" : "size-5 text-slate-400"} />
+                    <CreditCard className={name === "Creator" ? "size-5 text-[#dfff63]" : "size-5 text-slate-400 dark:text-slate-500"} />
                   </div>
                   <p className="mt-5 text-4xl font-semibold tracking-[-.04em]">{price as string}</p>
-                  <p className={name === "Creator" ? "mt-1 text-sm text-white/55" : "mt-1 text-sm text-slate-500"}>{credits as string}</p>
+                  <p className={name === "Creator" ? "mt-1 text-sm text-white/55" : "mt-1 text-sm text-slate-500 dark:text-slate-400"}>{credits as string}</p>
                   <ul className="mt-6 space-y-3 text-sm">
                     {(features as string[]).map((feature) => (
                       <li key={feature} className="flex gap-2">
@@ -333,12 +329,7 @@ export function AppShell({
       <footer className="border-t border-white/10 bg-slate-950 text-white">
         <div className="mx-auto grid max-w-[1500px] gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1.2fr_repeat(4,1fr)]">
           <div>
-            <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-              <span className="grid size-9 place-items-center rounded-xl bg-[#dfff63] text-slate-950">
-                <Sparkles className="size-4" />
-              </span>
-              Crafvio
-            </Link>
+            <BrandLogo wordmarkClassName="text-white" />
             <p className="mt-3 max-w-xs text-sm leading-6 text-white/50">
               A focused AI utility workspace for images today, with video,
               audio, and document tools staged next.
