@@ -158,13 +158,13 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
       <div className="mx-auto grid max-w-[1700px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] xl:px-7">
         <aside
           ref={sidebarRef}
-          className="self-start rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-black lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:max-h-none lg:overflow-auto max-lg:max-h-[22rem] max-lg:overflow-auto"
+          className="self-start rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-black lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:max-h-none lg:overflow-auto max-lg:max-h-[18rem] max-lg:overflow-auto"
         >
           <div className="px-3 pb-3 pt-2">
             <p className="section-kicker">
               Tool library
             </p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight">Workspace</h1>
+            <h1 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">Workspace</h1>
           </div>
 
           <nav className="space-y-2" aria-label="Tool categories">
@@ -252,7 +252,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                   <ActiveIcon className="size-5" />
                 </span>
                 <div className="min-w-0">
-                  <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                  <h2 className="text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
                     {activeTool.name}
                   </h2>
                   <p className="mt-1 max-w-3xl truncate text-sm text-slate-500 dark:text-slate-400">
@@ -338,7 +338,7 @@ export function DashboardWorkspace({ initialSlug = "background-remover" }: { ini
                     className="group overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/8 dark:border-white/10 dark:bg-black dark:hover:shadow-black/40"
                   >
                     <div
-                      className="relative h-40 overflow-hidden bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
+                      className="relative h-32 overflow-hidden bg-cover bg-center transition duration-500 group-hover:scale-[1.03] sm:h-40"
                       style={{ backgroundImage: `url('${toolImages[tool.slug]}')` }}
                     >
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />

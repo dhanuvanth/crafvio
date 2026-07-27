@@ -128,8 +128,8 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-[#f5f5f0] text-slate-950 dark:bg-black dark:text-slate-50">
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[#f5f5f0]/90 backdrop-blur-xl dark:border-white/10 dark:bg-black/90">
-        <div className="mx-auto flex h-18 max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-7">
-          <BrandLogo />
+        <div className="mx-auto flex min-h-[4.5rem] max-w-[1500px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7">
+          <BrandLogo className="min-w-0 shrink" />
           <div className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
             <nav className="flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
               {categories.map((category) => (
@@ -176,7 +176,13 @@ export function AppShell({
               ))}
             </nav>
           </div>
-          <nav className="flex items-center gap-2">
+          <nav className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/tools"
+              className="rounded-full px-3 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-950 lg:hidden dark:text-slate-300 dark:hover:text-white"
+            >
+              Tools
+            </Link>
             <ThemeToggle />
             <form onSubmit={handleSearchSubmit} className="relative hidden w-[min(30vw,22rem)] lg:block">
               <label htmlFor="semantic-tool-search" className="sr-only">

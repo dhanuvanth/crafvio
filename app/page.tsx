@@ -356,7 +356,7 @@ export default function Home() {
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
               AI toolkit · Image · Video · Audio
             </p>
-            <h1 id="hero-heading" className="max-w-3xl text-balance text-[2.55rem] font-semibold leading-[0.96] tracking-[-0.065em] sm:text-7xl lg:text-[5.35rem]">
+            <h1 id="hero-heading" className="max-w-3xl text-balance text-[2.2rem] font-semibold leading-[0.98] tracking-[-0.065em] sm:text-7xl lg:text-[5.35rem]">
               Crafvio
               <span className="block text-[0.72em] font-semibold tracking-[-0.05em] text-slate-800 dark:text-slate-100">
                 Every AI creative tool,{" "}
@@ -426,7 +426,7 @@ export default function Home() {
         <div className="mx-auto max-w-[90rem]">
           <div className="max-w-3xl">
             <p className="section-kicker">Three AI suites</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-6xl">
               Image, video, and audio tools that share one flow.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
@@ -474,7 +474,7 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <p className="section-kicker text-[#dfff63]">Popular AI tools</p>
-              <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+              <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-6xl">
                 The toolkit creators open every week.
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">
@@ -523,7 +523,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[90rem] gap-10 lg:grid-cols-[.72fr_1.28fr] lg:items-center">
           <div>
             <p className="section-kicker text-slate-700">Same rhythm on every tool</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-6xl">
               Upload or prompt. Preview. Export.
             </h2>
             <p className="mt-5 max-w-md leading-7 text-slate-700">
@@ -556,7 +556,7 @@ export default function Home() {
         <div className="mx-auto max-w-[90rem]">
           <div className="max-w-3xl">
             <p className="section-kicker">Creator reviews</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-6xl">
               Teams that ship image, video, and audio from one place.
             </h2>
           </div>
@@ -575,7 +575,7 @@ export default function Home() {
                     <Star key={starIndex} className="size-4 fill-current" />
                   ))}
                 </div>
-                <blockquote className="mt-7 text-xl font-medium leading-8 tracking-tight">
+                <blockquote className="mt-7 text-lg font-medium leading-7 tracking-tight sm:text-xl sm:leading-8">
                   “{item.quote}”
                 </blockquote>
                 <div className="mt-8 flex items-center gap-3">
@@ -608,7 +608,7 @@ export default function Home() {
         <div className="mx-auto max-w-[90rem]">
           <div className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">Simple credits</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-6xl">
               One credit wallet for the whole toolkit.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
@@ -664,7 +664,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[90rem] gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <p className="section-kicker">FAQ</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
               AI toolkit questions, answered.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-300">
@@ -698,7 +698,7 @@ export default function Home() {
           <div className="ambient-orb absolute -right-24 -top-36 hidden size-[32rem] rounded-full bg-[#dfff63] opacity-80 sm:block" aria-hidden="true" />
           <div className="ambient-orb ambient-orb-delay absolute -bottom-32 right-[18%] hidden size-[22rem] rounded-full bg-emerald-600/50 sm:block" aria-hidden="true" />
           <div className="relative z-10 max-w-3xl">
-            <h2 className="text-3xl font-semibold tracking-[-0.05em] sm:text-6xl">
+            <h2 className="text-3xl font-semibold tracking-[-0.05em] sm:text-4xl lg:text-6xl">
               Open the toolkit. Finish the asset.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-6 text-white/55">
@@ -712,7 +712,7 @@ export default function Home() {
       </section>
 
       <footer className="bg-slate-950 px-4 py-12 text-white sm:px-14 xl:px-20">
-        <div className="mx-auto grid max-w-[90rem] gap-10 md:grid-cols-[1.3fr_repeat(4,1fr)]">
+        <div className="mx-auto grid max-w-[90rem] gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
             <BrandLogo wordmarkClassName="text-white" />
             <p className="mt-4 max-w-sm text-sm leading-6 text-white/50">
@@ -783,7 +783,7 @@ export default function Home() {
         </div>
         <div className="mx-auto mt-10 flex max-w-[90rem] flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Crafvio. All rights reserved.</p>
-          <p>AI image, video &amp; audio tools · Mock social proof until launch.</p>
+          <p className="hidden sm:block">AI image, video &amp; audio tools · Mock social proof until launch.</p>
         </div>
       </footer>
     </main>

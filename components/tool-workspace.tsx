@@ -362,8 +362,8 @@ export function ToolWorkspace({
   const sourceAspect = imageSize ? imageSize.width / imageSize.height : 4 / 3;
   const fitFrameStyle = {
     aspectRatio: `${sourceAspect}`,
-    maxHeight: "min(62vh, 560px)",
-    width: `min(100%, calc(min(62vh, 560px) * ${sourceAspect}))`,
+    maxHeight: "min(50vh, 400px)",
+    width: `min(100%, calc(min(50vh, 400px) * ${sourceAspect}))`,
   } as const;
 
   return (
@@ -376,8 +376,8 @@ export function ToolWorkspace({
       <section
         className={cn(
           "w-full overflow-hidden rounded-[14px] border border-slate-200 bg-white dark:border-white/10 dark:bg-black",
-          compactEmptyUpload && "min-h-[430px]",
-          tool.input === "prompt" && !showSettings && "min-h-[520px]",
+          compactEmptyUpload && "min-h-[360px] sm:min-h-[430px]",
+          tool.input === "prompt" && !showSettings && "min-h-[420px] sm:min-h-[520px]",
           // Keep the preview in view while scrolling through tall job settings,
           // then release once that settings column ends (showcase continues below).
           showSettings && "h-fit self-start xl:sticky xl:top-24 xl:z-10",
@@ -385,7 +385,7 @@ export function ToolWorkspace({
       >
         {status === "success" && result ? (
           <div className="flex flex-col">
-            <div className="flex items-center border-b border-slate-200 px-6 py-4 dark:border-white/10">
+            <div className="flex items-center border-b border-slate-200 px-4 py-4 sm:px-6 dark:border-white/10">
               <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                 <span className="grid size-6 place-items-center rounded-full bg-emerald-100 dark:bg-emerald-900/40">
                   <Check className="size-3.5" />
@@ -397,7 +397,7 @@ export function ToolWorkspace({
               {preview && tool.input === "image" ? (
                 <div
                   ref={compareRef}
-                  className="relative max-w-full cursor-ew-resize touch-none overflow-hidden rounded-[14px] select-none"
+                  className="relative max-h-[min(50vh,400px)] max-w-full cursor-ew-resize touch-none overflow-hidden rounded-[14px] select-none sm:max-h-[min(62vh,560px)]"
                   style={fitFrameStyle}
                   onPointerDown={onComparePointerDown}
                   onPointerMove={onComparePointerMove}
@@ -457,10 +457,10 @@ export function ToolWorkspace({
                       </span>
                     </span>
                   </div>
-                  <div className="pointer-events-none absolute top-4 left-4 rounded-full bg-slate-950/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+                  <div className="pointer-events-none absolute top-4 left-4 hidden rounded-full bg-slate-950/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur sm:block">
                     Before
                   </div>
-                  <div className="pointer-events-none absolute top-4 right-4 rounded-full bg-slate-950/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+                  <div className="pointer-events-none absolute top-4 right-4 hidden rounded-full bg-slate-950/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur sm:block">
                     After
                   </div>
                 </div>
@@ -538,7 +538,7 @@ export function ToolWorkspace({
           <div
             className={cn(
               "gap-5 p-5 sm:p-6",
-              showSettings ? "flex flex-col" : "grid min-h-[520px] lg:grid-cols-2 lg:items-stretch",
+              showSettings ? "flex flex-col" : "grid min-h-[420px] sm:min-h-[520px] lg:grid-cols-2 lg:items-stretch",
             )}
           >
             <div className="flex flex-col rounded-[14px] border border-slate-200 bg-slate-50 p-4 sm:p-5 dark:border-white/10 dark:bg-black">
@@ -608,7 +608,7 @@ export function ToolWorkspace({
             <div
               className={cn(
                 "flex flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white dark:border-white/10 dark:bg-black",
-                !showSettings && "min-h-[22rem]",
+                !showSettings && "min-h-[18rem] sm:min-h-[22rem]",
               )}
             >
               <div className="checkerboard flex flex-1 items-center justify-center p-3">
@@ -647,7 +647,7 @@ export function ToolWorkspace({
                 )}
               >
                 <div
-                  className="relative max-w-full overflow-hidden rounded-[14px]"
+                  className="relative max-h-[min(50vh,400px)] max-w-full overflow-hidden rounded-[14px] sm:max-h-[min(62vh,560px)]"
                   style={fitFrameStyle}
                   onPointerDown={updateMaskFromPointer}
                 >
@@ -719,10 +719,10 @@ export function ToolWorkspace({
                   </div>
                 )}
                 </div>
-                <div className="absolute right-4 top-4 flex items-center gap-2">
+                <div className="absolute right-3 top-3 flex flex-wrap items-center justify-end gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
                   <button
                     type="button"
-                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50 dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
+                    className="rounded-full bg-white px-3 py-1.5 text-[0.68rem] font-semibold shadow-lg transition hover:bg-slate-50 sm:px-4 sm:py-2 sm:text-xs dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
                     onClick={(event) => {
                       event.stopPropagation();
                       inputRef.current?.click();
@@ -738,7 +738,8 @@ export function ToolWorkspace({
                       resetWorkspace();
                     }}
                   >
-                    <RefreshCw className="size-3.5" /> Start over
+                    <RefreshCw className="size-3.5" />
+                    <span className="hidden sm:inline">Start over</span>
                   </button>
                 </div>
               </div>
@@ -749,10 +750,10 @@ export function ToolWorkspace({
                   controls
                   className="max-h-[calc(100vh-10rem)] w-full rounded-lg object-contain"
                 />
-                <div className="absolute right-4 top-4 flex items-center gap-2">
+                <div className="absolute right-3 top-3 flex flex-wrap items-center justify-end gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
                   <button
                     type="button"
-                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50 dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
+                    className="rounded-full bg-white px-3 py-1.5 text-[0.68rem] font-semibold shadow-lg transition hover:bg-slate-50 sm:px-4 sm:py-2 sm:text-xs dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
                     onClick={(event) => {
                       event.stopPropagation();
                       inputRef.current?.click();
@@ -768,7 +769,8 @@ export function ToolWorkspace({
                       resetWorkspace();
                     }}
                   >
-                    <RefreshCw className="size-3.5" /> Start over
+                    <RefreshCw className="size-3.5" />
+                    <span className="hidden sm:inline">Start over</span>
                   </button>
                 </div>
               </div>
@@ -783,10 +785,10 @@ export function ToolWorkspace({
                     Your upload is ready for {tool.shortName.toLowerCase()}.
                   </p>
                 </div>
-                <div className="absolute right-4 top-4 flex items-center gap-2">
+                <div className="absolute right-3 top-3 flex flex-wrap items-center justify-end gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
                   <button
                     type="button"
-                    className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg transition hover:bg-slate-50 dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
+                    className="rounded-full bg-white px-3 py-1.5 text-[0.68rem] font-semibold shadow-lg transition hover:bg-slate-50 sm:px-4 sm:py-2 sm:text-xs dark:bg-black dark:text-slate-100 dark:hover:bg-white/10"
                     onClick={(event) => {
                       event.stopPropagation();
                       inputRef.current?.click();
@@ -802,7 +804,8 @@ export function ToolWorkspace({
                       resetWorkspace();
                     }}
                   >
-                    <RefreshCw className="size-3.5" /> Start over
+                    <RefreshCw className="size-3.5" />
+                    <span className="hidden sm:inline">Start over</span>
                   </button>
                 </div>
               </div>

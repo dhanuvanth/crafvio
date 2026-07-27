@@ -28,15 +28,15 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen bg-[#f5f5f0] lg:grid-cols-2">
-      <section className="flex min-h-screen flex-col px-6 py-6 sm:px-12 sm:py-10">
+    <main className="grid min-h-screen bg-[#f5f5f0] dark:bg-black lg:grid-cols-2">
+      <section className="flex min-h-screen flex-col px-5 py-6 sm:px-12 sm:py-10">
         <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold">
           <ArrowLeft className="size-4" /> Back to Crafvio
         </Link>
         <div className="mx-auto my-auto w-full max-w-md py-14">
           <BrandLogo href={null} markClassName="size-12 rounded-2xl" showWordmark={false} />
-          <h1 className="mt-7 text-4xl font-semibold tracking-[-.04em]">Keep your work.</h1>
-          <p className="mt-3 leading-7 text-slate-500">
+          <h1 className="mt-7 text-3xl font-semibold tracking-[-.04em] sm:text-4xl dark:text-slate-50">Keep your work.</h1>
+          <p className="mt-3 leading-7 text-slate-500 dark:text-slate-400">
             Sign in to claim five introductory credits, preserve job history, and
             reopen results on any device.
           </p>
@@ -55,7 +55,7 @@ export default function LoginPage() {
           ) : (
             <form onSubmit={submit} className="mt-8">
               <label htmlFor="email" className="text-sm font-semibold">Email address</label>
-              <div className="mt-2 flex items-center rounded-2xl border border-slate-200 bg-white px-4 focus-within:ring-2 focus-within:ring-slate-950">
+              <div className="mt-2 flex items-center rounded-2xl border border-slate-200 bg-white px-4 focus-within:ring-2 focus-within:ring-slate-950 dark:border-white/10 dark:bg-black dark:focus-within:ring-[#dfff63]">
                 <Mail className="size-4 text-slate-400" />
                 <input
                   id="email"
