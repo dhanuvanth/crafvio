@@ -18,8 +18,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand-logo";
+import { HeroSuites } from "@/components/hero-suites";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { heroImages, testimonialAvatars, toolImages } from "@/lib/tool-images";
+import { testimonialAvatars, toolImages } from "@/lib/tool-images";
 
 const siteUrl = "https://crafvio.ai";
 
@@ -330,22 +331,23 @@ export default function Home() {
         <div className="hero-bg pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-aurora absolute inset-x-0 top-0 h-[40rem] opacity-80" />
           <div className="hero-mesh absolute inset-0 opacity-70" />
-          <div className="ambient-orb absolute -left-16 top-8 h-72 w-72 rounded-full bg-[#dfff63]/40 blur-3xl" />
-          <div className="ambient-orb ambient-orb-delay absolute -right-10 top-24 hidden h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl sm:block" />
+          <div className="hero-orb-pulse absolute -left-16 top-8 h-72 w-72 rounded-full bg-[#dfff63]/40 blur-3xl" />
+          <div className="hero-orb-pulse-delay absolute -right-10 top-24 hidden h-80 w-80 rounded-full bg-emerald-400/25 blur-3xl sm:block" />
+          <div className="hero-orb-pulse absolute bottom-10 left-1/3 hidden h-56 w-56 -translate-x-1/2 rounded-full bg-[#dfff63]/20 blur-3xl lg:block" />
           <svg className="hero-waves absolute inset-x-0 bottom-0 h-36 w-full sm:h-56" viewBox="0 0 1440 220" preserveAspectRatio="none">
             <path
               className="hero-wave hero-wave-1"
-              fill="rgba(223, 255, 99, 0.22)"
+              fill="rgba(223, 255, 99, 0.28)"
               d="M0,140 C240,200 480,60 720,110 C960,160 1200,180 1440,100 L1440,220 L0,220 Z"
             />
             <path
               className="hero-wave hero-wave-2"
-              fill="rgba(15, 23, 42, 0.06)"
+              fill="rgba(15, 23, 42, 0.08)"
               d="M0,160 C280,100 520,190 760,150 C1000,110 1220,60 1440,120 L1440,220 L0,220 Z"
             />
             <path
               className="hero-wave hero-wave-3"
-              fill="rgba(16, 185, 129, 0.08)"
+              fill="rgba(16, 185, 129, 0.12)"
               d="M0,180 C320,140 560,200 800,170 C1040,140 1240,150 1440,170 L1440,220 L0,220 Z"
             />
           </svg>
@@ -376,7 +378,7 @@ export default function Home() {
                 <Link href="/tools">Explore all tools <ArrowRight className="size-4" /></Link>
               </Button>
               <Button asChild variant="secondary" size="lg" className="hidden sm:inline-flex">
-                <Link href="/tools/background-remover">Try background remover</Link>
+                <Link href="/login">Get started</Link>
               </Button>
             </div>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -389,17 +391,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto hidden w-full max-w-[40rem] lg:block lg:max-w-none">
-            <Image
-              src={heroImages.devices}
-              alt="Crafvio on laptop and phone — AI image, video, and audio toolkit workspace"
-              width={1444}
-              height={819}
-              priority
-              unoptimized
-              className="h-auto w-full drop-shadow-xl"
-              sizes="48vw"
-            />
+          <div className="relative mx-auto hidden w-full max-w-[42rem] pb-6 lg:block lg:max-w-none">
+            <HeroSuites />
           </div>
         </div>
       </section>
